@@ -1,7 +1,7 @@
-import {markets,contractLabel} from './assets.js?v=c03adde59de4d414';
-import {t,tagLabel,securityName} from './language.js?v=c03adde59de4d414';
-import {unrealizedPnl} from './holding-prices.js?v=c03adde59de4d414';
-import {recommendationPerformance,recommendationMarkets,recommendationPriceUnit,stopLossPrecisions} from './recommendations.js?v=c03adde59de4d414';
+import {markets,contractLabel} from './assets.js?v=5fffbf94c52ca75e';
+import {t,tagLabel,securityName} from './language.js?v=5fffbf94c52ca75e';
+import {unrealizedPnl} from './holding-prices.js?v=5fffbf94c52ca75e';
+import {recommendationPerformance,recommendationMarkets,recommendationPriceUnit,stopLossPrecisions} from './recommendations.js?v=5fffbf94c52ca75e';
 
 // Quote every field, preserve multiline notes, and prevent spreadsheet formula execution.
 export function csvCell(value, preserveZeroes=false){

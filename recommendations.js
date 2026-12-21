@@ -8,6 +8,13 @@ export function recommendationStopLevels(record){
  return {levels:record.stopLoss.map((price,index)=>({price,number:index+1,hit:index===match?event:null})),historicalHit:match===-1?event??null:null};
 }
 
+export function recommendationTakeProfitLevels(record){
+ const remarks=String(record.remarks??'').normalize('NFKC');
+ const pattern=/\bTP(\d{1,2})[ \t]*[:=]?[ \t]*(?:(?:USD|US|HKD|HK)[ \t]*)?\$?[ \t]*(\d+(?:,\d{3})*(?:\.\d+)?)(?:[ \t]*已(?:[達达][標标]|[觸触]及)|[ \t]+hit\b)/gi;
+ const confirmed=new Set(Array.from(remarks.matchAll(pattern),([,number,price])=>`${Number(number)}:${Number(price.replaceAll(',',''))}`));
+ return record.takeProfit.map((price,index)=>({price,hit:confirmed.has(`${index+1}:${price}`)}));
+}
+
 export function validateRecommendation(input){
  const invalid=()=>{throw Object.assign(new Error('推介資料格式不正確，請檢查資產、日期及價位'),{status:400});};
  if(!input||typeof input!=='object')invalid();
